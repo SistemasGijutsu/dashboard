@@ -1,0 +1,153 @@
+═══════════════════════════════════════════════════════════════
+  🚀 INICIO RÁPIDO - 3 PASOS
+═══════════════════════════════════════════════════════════════
+
+✅ PASO 1: INSTALAR (3 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Asegúrate que XAMPP esté corriendo
+   - Apache: ✅
+   - MySQL: ✅
+
+2. Haz doble clic: INSTALAR.bat
+
+3. Espera el mensaje: "✅ INSTALACION COMPLETADA"
+
+
+✅ PASO 2: SINCRONIZAR (1 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Haz doble clic: cron\ejecutar_sync.bat
+
+Deberías ver:
+✓ Obtenidos 11 agentes
+✓ Sincronización completada
+
+
+✅ PASO 3: VER DASHBOARD (1 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Abre tu navegador en:
+
+👉 Panel Admin:
+   http://localhost:8080/dashboard/
+
+👉 Pantalla TV (para proyectar):
+   http://localhost:8080/dashboard/tv
+
+👉 API JSON:
+   http://localhost:8080/dashboard/api
+
+
+═══════════════════════════════════════════════════════════════
+  ⚡ AUTO-SINCRONIZACIÓN (OPCIONAL)
+═══════════════════════════════════════════════════════════════
+
+Para que se sincronice automáticamente cada 60 segundos:
+
+Haz doble clic: cron\ejecutar_sync_continuo.bat
+
+(Deja la ventana abierta)
+
+
+═══════════════════════════════════════════════════════════════
+  ❓ PROBLEMAS COMUNES
+═══════════════════════════════════════════════════════════════
+
+❌ "Solo se detectó 1 agente de 14"
+→ Ejecuta el test de API: cron\test_api.bat
+→ Verifica que todos los agentes estén logueados en Vicidial
+→ Activa DEBUG_MODE = true en config/config.php
+→ Ejecuta de nuevo: cron\ejecutar_sync.bat
+
+❌ "No se pudo conectar a la base de datos"
+→ Verifica que MySQL esté corriendo en XAMPP
+→ Ejecuta INSTALAR.bat de nuevo
+
+❌ "No aparecen agentes"
+→ Verifica que haya agentes logueados en Vicidial
+→ Ejecuta manualmente: cron\test_api.bat (para ver la respuesta)
+→ Revisa que las credenciales API sean correctas
+
+❌ "Error 404 - Página no encontrada"
+→ Verifica la URL: http://localhost:8080/dashboard/
+→ Verifica que Apache esté corriendo
+
+
+═══════════════════════════════════════════════════════════════
+  🔧 HERRAMIENTAS DE DIAGNÓSTICO
+═══════════════════════════════════════════════════════════════
+
+Test de API (ver qué devuelve Vicidial):
+→ cron\test_api.bat
+
+Sincronización manual (con mensajes detallados):
+→ cron\ejecutar_sync.bat
+
+Ver exactamente qué está pasando:
+→ Activa DEBUG_MODE = true en config/config.php
+→ Ejecuta cron\ejecutar_sync.bat
+
+
+═══════════════════════════════════════════════════════════════
+  � CÓMO FUNCIONA LA SINCRONIZACIÓN AUTOMÁTICA
+═══════════════════════════════════════════════════════════════
+
+1. El instalador (INSTALAR.bat) ejecuta automáticamente la
+   primera sincronización con Vicidial
+
+2. El script se conecta a:
+   http://205.209.114.182/vicidial/non_agent_api.php
+   
+3. Obtiene TODOS los agentes logueados en tiempo real
+
+4. Por cada agente:
+   - Si NO existe en la BD → Lo CREA automáticamente
+   - Si YA existe → Lo ACTUALIZA con los datos actuales
+
+5. También detecta:
+   - Estado del agente (PAUSED, INCALL, etc.)
+   - Llamadas activas
+   - Duración de llamadas
+   - Tiempo entre llamadas
+
+✅ NO NECESITAS CREAR AGENTES MANUALMENTE
+✅ TODO SE SINCRONIZA AUTOMÁTICAMENTE DESDE VICIDIAL
+
+
+═══════════════════════════════════════════════════════════════
+  📞 TUS AGENTES (se crean automáticamente)
+═══════════════════════════════════════════════════════════════
+
+INSTALAR.bat obtendrá estos agentes directamente de Vicidial:
+
+ 101 - Mercedes    102 - Victoria    103 - Sandra
+ 104 - Johan       105 - Tonny       108 - Gleidis
+ 109 - Meriyen     110 - Keidis      111 - Orieta
+ 112 - Yarenis     113 - Kelly
+
+Y cualquier otro agente que esté logueado en Vicidial!
+
+
+═══════════════════════════════════════════════════════════════
+  🎯 YA CONFIGURADO
+═══════════════════════════════════════════════════════════════
+
+Usuario API: api_dashboard
+Password: G1ju7su2025d3s1ng5
+URL Vicidial: http://205.209.114.182
+
+✅ NO NECESITAS CAMBIAR NADA
+
+
+═══════════════════════════════════════════════════════════════
+  📚 MÁS INFORMACIÓN
+═══════════════════════════════════════════════════════════════
+
+README.md - Documentación completa
+INSTALACION.txt - Guía paso a paso detallada
+
+
+═══════════════════════════════════════════════════════════════
+        ¡TODO LISTO! 🎉
+═══════════════════════════════════════════════════════════════

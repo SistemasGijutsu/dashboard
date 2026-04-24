@@ -1,0 +1,207 @@
+╔═══════════════════════════════════════════════════════════════╗
+║  🚀 GUÍA RÁPIDA DE INSTALACIÓN - DASHBOARD VICI               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+⚡ INSTALACIÓN SUPER RÁPIDA (3 MINUTOS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ✅ Asegúrate que XAMPP esté corriendo (Apache + MySQL)
+
+2. ✅ Haz doble clic en: INSTALAR.bat
+
+3. ✅ Sigue las instrucciones en pantalla
+
+4. ✅ Abre: http://localhost/dashboard/
+
+5. ✅ Doble clic en: cron\ejecutar_sync.bat
+
+¡LISTO! Ya tienes el dashboard funcionando.
+
+
+📋 INSTALACIÓN MANUAL (SI PREFIERES PASO A PASO)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 PASO 1: CREAR LA BASE DE DATOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN A - Automático:
+1. Abre CMD o PowerShell
+2. cd C:\xampp\htdocs\dashboard
+3. C:\xampp\mysql\bin\mysql.exe -u root < database\schema.sql
+
+OPCIÓN B - phpMyAdmin:
+1. Abre: http://localhost:8080/phpmyadmin/
+2. Clic en "Nuevo" para crear una base de datos
+3. Nombre: vici_dashboard
+4. Cotejamiento: utf8mb4_unicode_ci
+5. Clic en "Crear"
+6. Selecciona la base de datos "vici_dashboard"
+7. Ve a la pestaña "Importar"
+8. Selecciona el archivo: 
+   C:\xampp\htdocs\dashboard\database\schema.sql
+9. Clic en "Continuar"
+
+✅ Deberías ver: "Importación finalizada correctamente"
+
+
+📋 PASO 2: LAS CREDENCIALES YA ESTÁN CONFIGURADAS ✅
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+El sistema ya está configurado con:
+
+Usuario API Vicidial: api_dashboard
+Password: G1ju7su2025d3s1ng5
+URL: http://205.209.114.182
+
+⚠️ NO NECESITAS CAMBIAR NADA
+
+Si necesitas modificar algo, edita:
+📁 C:\xampp\htdocs\dashboard\config\config.php
+
+
+📋 PASO 3: PROBAR SINCRONIZACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN A - Doble clic (FÁCIL):
+👉 Haz doble clic en: cron\ejecutar_sync.bat
+
+OPCIÓN B - Línea de comandos:
+cd C:\xampp\htdocs\dashboard\cron
+php sync_vicidial_api.php
+
+✅ Si todo está bien verás:
+   ✓ Consultando agentes activos...
+   ✓ Obtenidos 11 agentes
+   ✓ Sincronización completada
+
+❌ Si hay error verifica que XAMPP MySQL esté corriendo
+
+
+📋 PASO 5: ACCEDER AL DASHBOARD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Panel de Admin:
+👉 http://localhost:8080/dashboard/
+
+Pantalla TV:
+👉 http://localhost:8080/dashboard/tv
+
+API JSON:
+👉 http://localhost:8080/dashboard/api
+
+
+📋 PASO 6: CONFIGURAR SINCRONIZACIÓN AUTOMÁTICA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN A - Task Scheduler (Windows):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Win + R → taskschd.msc
+2. Clic derecho → "Crear tarea básica"
+3. Nombre: Vicidial Dashboard Sync
+4. Desencadenador: Al iniciar una sesión
+5. Acción: Iniciar un programa
+   - Programa: C:\xampp\php\php.exe
+   - Argumentos: C:\xampp\htdocs\dashboard\cron\sync_vicidial.php
+6. En "Desencadenadores" → Editar
+7. Marcar "Repetir la tarea cada: 1 minuto"
+8. Durante: Indefinidamente
+
+OPCIÓN B - Ejecución manual:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Abre una terminal y deja corriendo:
+
+cd C:\xampp\htdocs\dashboard\cron
+:loop
+php sync_vicidial.php
+timeout /t 60 /nobreak
+goto loop
+
+
+🔑 CREDENCIALES QUE NECESITAS CONSEGUIR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Usuario API de Vicidial
+   - NO es el usuario del panel web
+   - Se crea en: Admin → Users → Add New User
+   - Debe tener permisos de API habilitados
+
+✅ Usuario MySQL de Vicidial
+   - Acceso remoto a la base de datos
+   - Normalmente la BD se llama "asterisk"
+   - Pide esto a tu proveedor/administrador
+
+✅ Client Secret de Zoom
+   - Ya tienes el Client ID y Account ID
+   - Solo falta el Secret
+
+
+🧪 VERIFICAR QUE TODO FUNCIONE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ✅ Base de datos creada e importada
+2. ✅ Configuración editada
+3. ✅ Sync manual ejecutado sin errores
+4. ✅ Dashboard muestra datos
+5. ✅ Task Scheduler configurado (opcional)
+
+
+❓ SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Solo detecta 1 agente de 14:
+→ Ejecuta: cron\test_api.bat
+→ Verifica que TODOS los agentes estén logueados en Vicidial
+→ Activa DEBUG_MODE = true en config/config.php
+→ Ejecuta de nuevo la sincronización
+
+No aparece nada en el dashboard:
+→ Ejecuta: cron\test_api.bat (diagnóstico de API)
+→ Ejecuta: cron\ejecutar_sync.bat (sincronización manual)
+→ Revisa los logs en: logs/app_errors.log
+
+Error de base de datos:
+→ Verifica que XAMPP MySQL esté corriendo
+→ Verifica las credenciales en config.php
+
+Error de conexión a Vicidial:
+→ Verifica que el servidor esté accesible
+→ Verifica las credenciales API
+→ Ejecuta cron\test_api.bat para ver la respuesta exacta
+
+Dashboard en blanco:
+→ Activa el modo debug en config.php (DEBUG_MODE = true)
+→ Revisa los logs en: logs/
+
+
+🔧 HERRAMIENTAS DE DIAGNÓSTICO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+cron\test_api.bat
+→ Prueba la conexión a Vicidial y muestra EXACTAMENTE
+  qué agentes está devolviendo la API
+
+cron\ejecutar_sync.bat
+→ Ejecuta la sincronización manualmente con mensajes
+  detallados de cada paso
+
+config/config.php
+→ Activa DEBUG_MODE = true para ver información
+  detallada de errores
+
+
+📞 PRÓXIMOS PASOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Configura todo según esta guía
+2. Prueba que el dashboard funcione
+3. Configura la sincronización automática
+4. (Opcional) Integra Zoom API
+5. (Opcional) Personaliza los estilos
+6. (Opcional) Agrega más métricas
+
+
+═══════════════════════════════════════════════════════════════════
+        💪 ¡TODO LISTO PARA EMPEZAR!
+═══════════════════════════════════════════════════════════════════

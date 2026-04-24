@@ -1,0 +1,245 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║         🎯 INSTALACIÓN COMPLETAMENTE AUTOMÁTICA               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+✅ AHORA TODO ES AUTOMÁTICO - UN SOLO PASO
+═══════════════════════════════════════════════════════════════
+
+Solo ejecuta:  INSTALAR.bat
+
+Eso hace TODO automáticamente:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Crea la base de datos "vici_dashboard"
+✅ Importa todas las tablas necesarias
+✅ Se conecta a Vicidial (http://205.209.114.182)
+✅ Obtiene TODOS los agentes logueados en tiempo real
+✅ Los crea automáticamente en la base de datos
+✅ Configura estados, llamadas, métricas
+
+¡LISTO! Abre: http://localhost:8080/dashboard/
+
+
+🔄 CÓMO FUNCIONA LA SINCRONIZACIÓN AUTOMÁTICA
+═══════════════════════════════════════════════════════════════
+
+El sistema se conecta a la API de Vicidial:
+http://205.209.114.182/vicidial/non_agent_api.php
+
+Y ejecuta:
+function=logged_in_agents
+
+Esto devuelve TODOS los agentes como:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+101|BASEVENT|8600051|PAUSED|0||37|Mercedes|callcenter|1
+102|BASEVENT|8600059|INCALL|2978433|M41512|80|Victoria|callcenter|1
+103|BASEVENT|8600052|PAUSED|2978416||74|Sandra|callcenter|1
+... etc ...
+
+Para cada agente el sistema:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ¿Existe el agente '101' en la BD?
+   
+   NO → Lo CREA con nombre 'Mercedes', campaña 'BASEVENT'
+   SÍ → Lo ACTUALIZA con el estado actual
+
+2. Detecta automáticamente:
+   ✅ Usuario (101)
+   ✅ Nombre (Mercedes)
+   ✅ Campaña (BASEVENT)
+   ✅ Estado (PAUSED, INCALL, etc.)
+   ✅ Lead ID (si está en llamada)
+   ✅ Uniqueid de llamada
+   ✅ Callerid
+   ✅ Hora de última actualización
+
+3. Si está en INCALL (llamada):
+   ✅ Registra la llamada en tabla 'calls'
+   ✅ Calcula duración
+   ✅ Actualiza métricas del agente
+
+4. Cuando termina la llamada:
+   ✅ Cierra el registro de llamada
+   ✅ Calcula tiempo total
+   ✅ Incrementa contador de llamadas
+   ✅ Calcula promedio de duración
+
+
+📊 DATOS QUE SE SINCRONIZAN AUTOMÁTICAMENTE
+═══════════════════════════════════════════════════════════════
+
+Tabla: agents
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Usuario Vicidial
+✅ Nombre completo
+✅ Campaña actual
+✅ Teléfono/Extension
+✅ Estado actual (PAUSED, INCALL, READY, etc.)
+✅ Última actualización
+
+Tabla: agent_realtime
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Estado actual
+✅ Campaña
+✅ Total de llamadas hoy
+✅ Tiempo total al aire hoy
+✅ Tiempo en pausa
+✅ Última llamada iniciada
+✅ Última llamada finalizada
+✅ Tiempo desde última llamada
+
+Tabla: calls
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ ID único de llamada
+✅ Agente que atendió
+✅ Lead ID
+✅ Número telefónico
+✅ Estado de llamada
+✅ Hora inicio
+✅ Hora fin
+✅ Duración total
+✅ Tiempo de conversación
+✅ Tipo (INBOUND/OUTBOUND)
+
+
+⏱️ FRECUENCIA DE ACTUALIZACIÓN
+═══════════════════════════════════════════════════════════════
+
+Primera sincronización:
+→ Al ejecutar INSTALAR.bat (automático)
+
+Sincronización manual:
+→ cron\ejecutar_sync.bat
+
+Sincronización continua automática:
+→ cron\ejecutar_sync_continuo.bat
+   (cada 60 segundos)
+
+Dashboard en tiempo real:
+→ Se actualiza cada 10 segundos en pantalla
+   (sin necesidad de recargar)
+
+
+❌ NO NECESITAS:
+═══════════════════════════════════════════════════════════════
+
+✗ Crear agentes manualmente
+✗ Insertar datos de prueba
+✗ Configurar algo adicional
+✗ Ejecutar scripts SQL manualmente
+✗ Importar CSVs
+✗ Nada manual
+
+
+✅ SOLO NECESITAS:
+═══════════════════════════════════════════════════════════════
+
+1. XAMPP corriendo (Apache + MySQL)
+2. Ejecutar: INSTALAR.bat
+3. Abrir: http://localhost:8080/dashboard/
+
+¡ESO ES TODO!
+
+
+🔍 VERIFICAR QUE FUNCIONA
+═══════════════════════════════════════════════════════════════
+
+1. Ejecuta INSTALAR.bat
+
+2. Deberías ver:
+   ✓ Consultando agentes activos...
+   ✓ Obtenidos 11 agentes
+   ✓ Agentes procesados: 11
+   ✓ Sincronización completada
+
+3. Abre el dashboard:
+   http://localhost:8080/dashboard/
+
+4. Deberías ver tus agentes:
+   Mercedes, Victoria, Sandra, Johan, etc.
+
+
+💡 EJEMPLO REAL DE LA SINCRONIZACIÓN
+═══════════════════════════════════════════════════════════════
+
+Agente "Mercedes" (usuario 101) está PAUSADO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vicidial API devuelve:
+   101|BASEVENT|8600051|PAUSED|0||37|Mercedes|callcenter|1
+
+2. El sistema crea/actualiza:
+   
+   agents:
+   - vicidial_user: 101
+   - name: Mercedes
+   - campaign: BASEVENT
+   - status: PAUSED
+   
+   agent_realtime:
+   - agent_user: 101
+   - status: PAUSED
+   - campaign: BASEVENT
+
+3. En el dashboard ves:
+   
+   Mercedes | 101 | BASEVENT | 🟡 PAUSED
+   Llamadas: 5 | Tiempo: 12m 30s | Promedio: 2m 30s
+
+
+Luego Mercedes recibe una llamada:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vicidial API devuelve:
+   101|BASEVENT|8600051|INCALL|2978433|M4151220030002978433|...
+
+2. El sistema:
+   - Actualiza estado a INCALL
+   - Crea registro en tabla 'calls':
+     * uniqueid: M4151220030002978433
+     * agent_user: 101
+     * lead_id: 2978433
+     * start_time: 2026-04-15 12:30:00
+     * status: ACTIVE
+
+3. En el dashboard ves:
+   
+   Mercedes | 101 | BASEVENT | 🔵 INCALL ← En llamada
+   Llamadas: 6 | Tiempo: 12m 30s | En llamada ahora
+
+
+Cuando Mercedes termina la llamada (3 minutos):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vicidial API devuelve:
+   101|BASEVENT|8600051|PAUSED|0||...
+
+2. El sistema:
+   - Actualiza estado a PAUSED
+   - Cierra la llamada:
+     * end_time: 2026-04-15 12:33:00
+     * duration: 180 segundos
+     * status: COMPLETED
+   - Incrementa métricas:
+     * calls_today: 6
+     * talk_time_today: 930 segundos
+     * last_call_finish: 12:33:00
+
+3. En el dashboard ves:
+   
+   Mercedes | 101 | BASEVENT | 🟡 PAUSED
+   Llamadas: 6 | Tiempo: 15m 30s | Promedio: 2m 35s
+   Última llamada: hace 10 segundos
+
+
+═══════════════════════════════════════════════════════════════
+            TODO ES AUTOMÁTICO 🎉
+═══════════════════════════════════════════════════════════════
+
+Solo ejecuta INSTALAR.bat y todo funciona.
+No necesitas crear ni configurar nada manualmente.

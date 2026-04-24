@@ -1,0 +1,8 @@
+# Habilitar motor de reescritura
+RewriteEngine On
+
+# Redirigir todo al directorio public si no se está accediendo directamente
+RewriteCond %{REQUEST_URI} !^/dashboard/public/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/$1 [L,QSA]

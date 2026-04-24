@@ -1,0 +1,13 @@
+# Habilitar motor de reescritura
+RewriteEngine On
+
+# Redirigir todo a index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Deshabilitar listado de directorios
+Options -Indexes
+
+# Configurar página de error
+ErrorDocument 404 /dashboard/public/index.php
